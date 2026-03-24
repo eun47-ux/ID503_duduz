@@ -3,18 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import useAppStore from '../../store/useAppStore';
 import { ChevronLeft, ChevronRight, Plus, Check, X } from 'lucide-react';
 import AgentIcon from '../../components/AgentIcon';
-import { generateSingleProposal } from '../../api/openai';
+import { generateSingleProposal } from '../../services/scheduleRecommender';
+import { AGENT_DATA } from '../../services/agentPrompts';
 import './Dashboard.css';
-
-const AGENT_DATA = {
-  career: { name: '커리어 요정', color: '#2563eb', msg: ["목요일 오전 10시는 뇌가 제일 쌩쌩할 시간! 2시간 집중 코딩 어때? 내가 찜해도 될까? 🤓", "이날 빈칸 너무 아까워! 나랑 같이 갓생 살 시간이야. 😤"] },
-  health: { name: '에너지 요정', color: '#16a34a', msg: ["저녁에 헬스장 갈 시간이야! 내가 달력에 찜해놨어 💪", "영양제 챙겨먹었어? 이날 저녁엔 가벼운 조깅 어때? 🏃‍♀️"] },
-  social: { name: '인싸 요정', color: '#fbbf24', msg: ["우와 불금인데 약속 없어!? 내가 네트워킹 모임 하나 찾아서 넣어둘게! 😎", "슬슬 친구들 만날 때 안 됐어? 저녁 약속 하나 잡아볼까? 🍻"] },
-  love: { name: '핑크빛 요정', color: '#f472b6', msg: ["이번 주말엔 소중한 사람과 데이트하는 건 어떨까? 살짝 제안해볼게. 😳", "로맨틱한 데이트 코스 하나 찾아왔어! 달력에 넣어도 될까? 💕"] },
-  family: { name: '수호천사', color: '#ef4444', msg: ["오랜만에 부모님께 안부 전화 드리는 건 어떨까? 😌", "가족들이랑 다같이 모여서 저녁 먹는 날로 찜콩! 🏡"] },
-  selfcare: { name: '구름 요정', color: '#60a5fa', msg: ["요즘 너무 달렸어... 이 날 오후엔 제발 아무것도 하지 말고 쉬자 😴", "휴식이 필요해 보여... 일요일은 아무것도 안 하는 날로 찜콩했어. ☁️"] },
-  fun: { name: '반짝이 요정', color: '#f97316', msg: ["대박! 이 날 저녁에 엄청 재밌어 보이는 전시회가 있대!!! 🤩", "수요일에 재미있는 원데이 클래스가 있대! 내가 달력에 넣어놔도 될까? ✨"] },
-};
 
 const getDaysInMonth = () => Array.from({ length: 30 }, (_, i) => i + 1);
 const getDaysInWeek = () => Array.from({ length: 7 }, (_, i) => i + 6);

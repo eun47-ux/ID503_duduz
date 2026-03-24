@@ -6,13 +6,13 @@ import AgentIcon from '../../components/AgentIcon';
 import './AgentSelection.css';
 
 const AVAILABLE_VALUES = [
-  { id: 'career', name: 'Career', color: '#2563eb', desc: '업무 집중도와 생산성을 높이는 성과 지향적 가치' },
-  { id: 'health', name: 'Health', color: '#16a34a', desc: '신체적, 정신적 건강과 활력을 유지하기 위한 비타민 같은 가치' },
-  { id: 'social', name: 'Social', color: '#fbbf24', desc: '다양한 사람들과의 교류와 네트워킹을 중요시하는 가치' },
-  { id: 'love', name: 'Love', color: '#f472b6', desc: '연인과의 따뜻한 정서적 교감과 시간을 의미하는 가치' },
-  { id: 'family', name: 'Family', color: '#ef4444', desc: '가족의 울타리 안에서 온기를 나누는 보호적인 가치' },
-  { id: 'selfcare', name: 'Self-Care', color: '#60a5fa', desc: '온전한 나만의 휴식과 재충전을 확보하는 힐링 가치' },
-  { id: 'fun', name: 'Fun', color: '#f97316', desc: '새로운 경험과 즐거움, 취미 생활을 탐구하는 활동적 가치' },
+  { id: 'career', name: 'Career', color: '#2563eb', desc: '나는 내 커리어에서 성과를 내고, 집중해서 성장하는 게 중요해.' },
+  { id: 'health', name: 'Health', color: '#16a34a', desc: '나는 몸과 마음이 건강하고 에너지 있는 상태를 유지하는 게 중요해.' },
+  { id: 'social', name: 'Social', color: '#fbbf24', desc: '나는 친구들을 만나고 관계를 넓히는 게 중요해.' },
+  { id: 'love', name: 'Love', color: '#f472b6', desc: '나는 연인이나 배우자와의 시간과 감정적인 교감을 중요하게 생각해.' },
+  { id: 'family', name: 'Family', color: '#ef4444', desc: '나는 가족과 함께하는 시간을 중요하게 생각해.' },
+  { id: 'selfcare', name: 'Self-Care', color: '#60a5fa', desc: '나는 나를 돌보는 시간을 꼭 챙기는 게 중요해.' },
+  { id: 'fun', name: 'Fun', color: '#f97316', desc: '나는 새로운 경험을 하고 즐겁게 노는 게 중요해.' },
 ];
 
 export default function AgentSelection() {
@@ -71,7 +71,7 @@ export default function AgentSelection() {
           onClick={handleNext}
           disabled={selectedValues.length === 0}
         >
-          {selectedValues.length === 0 ? '최소 1개의 가치를 선택해주세요' : '이 가치들과 캘린더 시작하기'}
+          {selectedValues.length === 0 ? '최소 1개의 가치를 선택해주세요' : '두두즈 시작하기'}
         </button>
       </div>
 

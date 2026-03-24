@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAppStore from '../../store/useAppStore';
 import { Upload, Calendar as CalendarIcon, ArrowRight, User } from 'lucide-react';
-import { parseCalendarImage } from '../../api/openai';
+import { parseCalendarImage } from '../../services/calendarAnalyzer';
 import './Onboarding.css';
 
 export default function Onboarding() {
