@@ -1,0 +1,185 @@
+.agent-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 4vw;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.agent-header {
+  text-align: center;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #f1f5f9;
+  color: var(--text-main);
+}
+
+.inline-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  color: var(--primary-color);
+}
+
+.agent-counter-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  background: #f8fafc;
+  padding: 0.6rem 1.2rem;
+  border-radius: 40px;
+  border: 1px solid var(--surface-border);
+}
+
+.agent-counter-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.count-badge {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  background: rgba(99, 102, 241, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.count-badge.max-reached {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-color);
+}
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.agent-card {
+  cursor: pointer;
+  position: relative;
+  border: 2px solid transparent;
+  /* default */
+  text-align: left;
+  /* reset to left inside card */
+  padding: 2rem;
+}
+
+.agent-card:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.agent-card.selected {
+  border-color: var(--primary-color);
+  background: #f8faff;
+  /* 아주 연한 푸른 배경 */
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
+  transform: translateY(-4px);
+}
+
+.agent-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.agent-card:hover .agent-icon-wrapper {
+  transform: scale(1.05);
+}
+
+.agent-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem 0;
+  color: var(--text-main);
+}
+
+.agent-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 우측 상단 체크박스 스타일 */
+.checkbox-circle {
+  position: absolute;
+  top: 1.8rem;
+  right: 1.8rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.checkbox-circle.checked {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+}
+
+.agent-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 240px;
+}
+
+.submit-btn:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* 요정 선택 창 전용 최상단 부제목 텍스트 확대 */
+.agent-header .subtitle {
+  font-size: 1.6rem;
+  /* 폰트 대폭 확대 */
+  font-weight: 500;
+  color: #475569;
+  margin-top: 0.8rem;
+}
