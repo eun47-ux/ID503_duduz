@@ -9,8 +9,15 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .onboarding-header {
@@ -87,7 +94,8 @@
   position: relative;
 }
 
-.upload-area:hover, .upload-area.drag-active {
+.upload-area:hover,
+.upload-area.drag-active {
   border-color: var(--primary-color);
   background: #eff6ff;
 }
@@ -162,5 +170,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  height: 56px;
+  height: 60px;
+  /* 높이도 살짝 키움 */
+  font-size: 1.3rem !important;
+  /* 글씨 크기 확대 */
+  font-weight: 900 !important;
+  letter-spacing: -0.1px;
 }

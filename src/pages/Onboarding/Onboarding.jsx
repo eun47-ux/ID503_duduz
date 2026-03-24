@@ -10,7 +10,7 @@ export default function Onboarding() {
   const { userProfile, setProfile, calendarImage, setCalendarImage, setParsedBaseEvents } = useAppStore();
   const [dragActive, setDragActive] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [loadingStep, setLoadingStep] = useState(0); 
+  const [loadingStep, setLoadingStep] = useState(0);
   const fileInputRef = useRef(null);
 
   const handleDrag = (e) => {
@@ -75,11 +75,11 @@ export default function Onboarding() {
     try {
       const parsed = await parseCalendarImage(calendarImage.preview);
       const colorMap = { career: '#2563eb', health: '#16a34a', social: '#fbbf24', love: '#f472b6', family: '#ef4444', selfcare: '#60a5fa', fun: '#f97316' };
-      
+
       const formatted = parsed.map((item, i) => {
         const agId = (item.valueType && colorMap[item.valueType]) ? item.valueType : 'none';
         const agColor = agId !== 'none' ? colorMap[agId] : '#cbd5e1';
-        
+
         return {
           id: `origin-${i}`,
           date: Number(item.date), // 숫자형 보장
@@ -111,45 +111,49 @@ export default function Onboarding() {
       {isAnalyzing && (
         <div className="loading-overlay" style={{ zIndex: 9999, position: 'fixed', inset: 0, background: 'rgba(255,255,255,0.95)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
           <div className="progress-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', maxWidth: '400px' }}>
-            
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', opacity: loadingStep >= 1 ? 1 : 0.4, transition: 'opacity 0.3s' }}>
+
+            {/* 1단계: 이미지 읽기 */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', opacity: loadingStep >= 1 ? 1 : 0.4, transition: 'all 0.4s ease' }}>
               {loadingStep > 1 ? (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#10b981', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 'bold' }}>✔</div>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#10b981', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>✓</div>
               ) : (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '3px solid #e2e8f0', borderTopColor: '#3b82f6', animation: 'spin 1s linear infinite' }} />
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid #f1f5f9', borderTopColor: '#3b82f6', animation: 'spin 1s linear infinite' }} />
               )}
-              <span style={{ fontSize: '1.1rem', fontWeight: loadingStep === 1 ? '700' : '500', color: loadingStep > 1 ? '#64748b' : '#0f172a' }}>
-                달력을 꼼꼼히 살펴보고 있어요 🔍
+              <span style={{ fontSize: '1.2rem', fontWeight: loadingStep === 1 ? '800' : '500', color: loadingStep === 1 ? '#0f172a' : '#94a3b8' }}>
+                1. 달력 이미지를 읽고 있어요
               </span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', opacity: loadingStep >= 2 ? 1 : 0.4, transition: 'opacity 0.3s' }}>
+            {/* 2단계: 일정 정리 */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', opacity: loadingStep >= 2 ? 1 : 0.4, transition: 'all 0.4s ease' }}>
               {loadingStep > 2 ? (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#10b981', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 'bold' }}>✔</div>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#10b981', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>✓</div>
               ) : loadingStep === 2 ? (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '3px solid #e2e8f0', borderTopColor: '#3b82f6', animation: 'spin 1s linear infinite' }} />
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid #f1f5f9', borderTopColor: '#3b82f6', animation: 'spin 1s linear infinite' }} />
               ) : (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '3px solid #e2e8f0' }} />
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid #f1f5f9' }} />
               )}
-              <span style={{ fontSize: '1.1rem', fontWeight: loadingStep === 2 ? '700' : '500', color: loadingStep > 2 ? '#64748b' : '#0f172a' }}>
-                기존 일정과 빈 시간을 조립하는 중 🧩
+              <span style={{ fontSize: '1.2rem', fontWeight: loadingStep === 2 ? '800' : '500', color: loadingStep === 2 ? '#0f172a' : '#94a3b8' }}>
+                2. 일정을 하나씩 정리하는 중이에요
               </span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', opacity: loadingStep >= 3 ? 1 : 0.4, transition: 'opacity 0.3s' }}>
+            {/* 3단계: 패턴 분석 */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', opacity: loadingStep >= 3 ? 1 : 0.4, transition: 'all 0.4s ease' }}>
               {loadingStep > 3 ? (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#10b981', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 'bold' }}>✔</div>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#10b981', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>✓</div>
               ) : loadingStep === 3 ? (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '3px solid #e2e8f0', borderTopColor: '#f59e0b', animation: 'spin 1s linear infinite' }} />
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid #f1f5f9', borderTopColor: '#3b82f6', animation: 'spin 1s linear infinite' }} />
               ) : (
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '3px solid #e2e8f0' }} />
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', border: '3px solid #f1f5f9' }} />
               )}
-              <span style={{ fontSize: '1.1rem', fontWeight: loadingStep === 3 ? '700' : '500', color: loadingStep > 3 ? '#64748b' : '#0f172a' }}>
-                일정 성향에 어울리는 요정을 매칭해요 ✨
+              <span style={{ fontSize: '1.2rem', fontWeight: loadingStep === 3 ? '800' : '500', color: loadingStep === 3 ? '#0f172a' : '#94a3b8' }}>
+                3. 일정 패턴을 분석하고 있어요
               </span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', opacity: loadingStep >= 4 ? 1 : 0.4, transition: 'opacity 0.3s' }}>
+            {/* 4단계: 완료 (기존 4단계 유지, 텍스트만 변경) */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', opacity: loadingStep >= 4 ? 1 : 0.4, transition: 'all 0.4s ease' }}>
               {loadingStep >= 4 ? (
                 <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#10b981', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 'bold' }}>✔</div>
               ) : (
@@ -166,7 +170,7 @@ export default function Onboarding() {
       )}
       <div className="onboarding-header">
         <h1 className="title">duduz</h1>
-        <p className="subtitle">AI 에이전트들이 당신의 가치관과 일정을 분석해 새로운 기회를 제안합니다.</p>
+        <p className="subtitle">내 삶의 가치들이 내 일정을 해석하고, 어떻게 바꿀지 제안하는 일정 관리 agent.</p>
       </div>
 
       <div className="onboarding-content">
@@ -179,7 +183,7 @@ export default function Onboarding() {
           </div>
 
           <div className="input-group">
-            <label>이름 혹은 닉네임</label>
+            <label>이름/닉네임</label>
             <input
               type="text"
               placeholder="예: 이지은"
@@ -193,7 +197,7 @@ export default function Onboarding() {
             <label>현재 라이프스타일이나 고민거리 하나를 적어주세요</label>
             <textarea
               rows="3"
-              placeholder="예: 일주일 내내 모니터만 보고 일해요. 환기가 필요합니다."
+              placeholder="예: 학부 졸업을 앞두고 취업 준비 중인데 방향성을 못잡겠어."
               value={userProfile.bio}
               onChange={(e) => setProfile({ bio: e.target.value })}
             ></textarea>
@@ -203,7 +207,7 @@ export default function Onboarding() {
           <div className="section-header mt-8">
             <CalendarIcon size={24} className="icon-primary" />
             <h2>Upload your Calendar</h2>
-            <p className="hint-text">구글이나 애플 캘린더 스크린샷 1장을 올려주세요.</p>
+            <p className="hint-text"> 일정 정보를 확인할 수 있는 캘린더 스크린샷 1장을 올려주세요.</p>
           </div>
 
           <div
@@ -240,7 +244,7 @@ export default function Onboarding() {
 
           {/* 제출 버튼 */}
           <button type="submit" className="primary-btn submit-btn">
-            에이전트 만나러 가기 <ArrowRight size={20} />
+            duduz 시작하기 <ArrowRight size={20} />
           </button>
         </form>
 

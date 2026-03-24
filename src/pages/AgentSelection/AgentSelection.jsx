@@ -31,8 +31,8 @@ export default function AgentSelection() {
         <button type="button" className="back-btn" onClick={() => navigate('/onboarding')}>
           <ArrowLeft size={20} /> 프로필 재입력
         </button>
-        <h1 className="title">What are the most important values in your life? </h1>
-        <p className="subtitle"> Choose your top 3 values.</p>
+        <h1 className="title">What matters most to you? </h1>
+        <p className="subtitle"> Choose up to 3 values.</p>
 
         <div className="agent-counter-wrap">
           <span className="agent-counter-text">선택된 라이프 밸류</span>

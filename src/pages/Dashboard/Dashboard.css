@@ -2,9 +2,11 @@
   max-width: 100%;
   width: 100%;
   margin: 0;
-  padding: 2rem 1.5rem; /* 화면 바깥 마진 최소화 */
+  padding: 2rem 1.5rem;
+  /* 화면 바깥 마진 최소화 */
   display: grid;
-  grid-template-columns: minmax(440px, 1.2fr) 3fr; /* 사이드바 지분을 캘린더 대비 대폭 늘림 */
+  grid-template-columns: minmax(440px, 1.2fr) 3fr;
+  /* 사이드바 지분을 캘린더 대비 대폭 늘림 */
   gap: 2rem;
   height: 100vh;
   box-sizing: border-box;
@@ -15,7 +17,10 @@
   from {
     opacity: 0;
   }
-  to { opacity: 1; }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .sidebar {
@@ -29,40 +34,93 @@
 }
 
 .profile-badge {
+  position: relative; /* 수정 버튼 절대 배치를 위한 기준점 */
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 1rem;
-  background: #f8fafc;
-  padding: 0.8rem;
-  border-radius: 16px;
-  border: 1px solid var(--surface-border);
+  padding: 1.5rem; /* 더 여유롭게 */
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  transition: all 0.2s ease;
 }
 
-.avatar {
-  min-width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--primary-color);
-  color: white;
+.profile-badge:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.profile-name-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 600;
-  overflow: hidden;
+  gap: 0.5rem;
 }
 
 .profile-badge h3 {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.4rem; /* 이름 훨씬 더 크게 */
+  font-weight: 800;
   color: var(--text-main);
 }
 
-.bio-text {
-  margin: 0.2rem 0 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.profile-edit-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #f1f5f9;
+  border: none;
+  color: #64748b;
+  width: 40px; /* 더 크게 */
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  z-index: 10;
+}
+
+.profile-edit-btn:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.selected-agents-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mini-agent-tag.large {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: white;
+  border: 1px solid #f1f5f9;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem; /* 더 크게 */
+  color: #1e293b;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  transition: transform 0.2s ease;
+}
+
+.mini-agent-tag.large:hover {
+  transform: translateY(-2px);
+  background: #f8fafc;
 }
 
 .divider {
@@ -72,8 +130,8 @@
 }
 
 .sidebar-heading {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1.15rem; /* 기존 0.95rem에서 확대 */
+  font-weight: 700;
   color: var(--text-main);
   margin: 0 0 1rem 0;
   display: flex;
@@ -92,6 +150,7 @@
   font-weight: 700;
   margin-left: 0.5rem;
 }
+
 .badge-count.active {
   background: #f43f5e;
   color: white;
@@ -107,9 +166,11 @@
   padding-right: 0.5rem;
   margin-bottom: 1rem;
 }
+
 .chat-list::-webkit-scrollbar {
   width: 4px;
 }
+
 .chat-list::-webkit-scrollbar-thumb {
   background: var(--surface-border);
   border-radius: 4px;
@@ -119,17 +180,20 @@
   position: relative;
   display: flex;
   align-items: center;
-  overflow: hidden; /* 오버사이즈 에이전트 침범 영역 커팅 */
+  overflow: hidden;
+  /* 오버사이즈 에이전트 침범 영역 커팅 */
   border-radius: 16px;
-  padding: 1.2rem 1rem 1.2rem 85px; /* 왼쪽에 오버사이즈된 심볼 공간 확보 */
-  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  padding: 1.2rem 1rem 1.2rem 85px;
+  /* 왼쪽에 오버사이즈된 심볼 공간 확보 */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
   transition: all 0.3s ease;
   border: none;
   min-height: 120px;
 }
+
 .chat-bubble-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 /* 좌측 빼꼼 에이전트 아이콘 */
@@ -154,7 +218,11 @@
 }
 
 .chat-card-meta {
-  gap: 0.6rem;
+  display: flex;
+  justify-content: flex-start;
+  /* 다시 왼쪽으로 정렬 */
+  gap: .5rem;
+  /* 제목과 날짜 사이의 적절한 고정 간격 */
   margin-bottom: 0.7rem;
   align-items: center;
 }
@@ -162,7 +230,8 @@
 .title-badge {
   color: white;
   padding: 5px 14px;
-  border-radius: 20px; /* 알약 형태 */
+  border-radius: 20px;
+  /* 알약 형태 */
   font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: -0.3px;
@@ -176,7 +245,8 @@
 }
 
 .chat-card-message {
-  font-size: 1.15rem; /* 글씨 2.5배 크게 (가독성 대폭 향상) */
+  font-size: 1.15rem;
+  /* 글씨 2.5배 크게 (가독성 대폭 향상) */
   font-weight: 800;
   letter-spacing: -0.6px;
   color: #111;
@@ -199,24 +269,31 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%; /* UI의 둥글둥글한 무드에 맞게 원형으로 복구 */
+  border-radius: 50%;
+  /* UI의 둥글둥글한 무드에 맞게 원형으로 복구 */
   cursor: pointer;
   transition: all 0.2s ease;
   border: 1px solid var(--surface-border);
   background: white;
 }
+
 .sq-btn.accept {
-  color: #3b82f6; /* 파란색 테마 */
+  color: #3b82f6;
+  /* 파란색 테마 */
 }
+
 .sq-btn.accept:hover {
   background: #eff6ff;
   border-color: #bfdbfe;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
+
 .sq-btn.reject {
-  color: #94a3b8; /* 회색 */
+  color: #94a3b8;
+  /* 회색 */
 }
+
 .sq-btn.reject:hover {
   background: #fef2f2;
   color: #f43f5e;
@@ -296,7 +373,10 @@
   border-radius: 50%;
   transition: all 0.2s ease;
 }
-.icon-btn:hover { background: #fef3c7; }
+
+.icon-btn:hover {
+  background: #fef3c7;
+}
 
 .header-actions {
   display: flex;
@@ -323,13 +403,15 @@
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
 .view-toggle button.active {
   background: white;
   color: #0f172a;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
 
-.secondary-btn, .primary-btn {
+.secondary-btn,
+.primary-btn {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -341,18 +423,21 @@
   font-family: inherit;
   gap: 0.4rem;
 }
+
 .primary-btn {
   background: var(--primary-color);
   color: white;
   border: none;
   transition: opacity 0.2s ease;
 }
+
 .secondary-btn {
   background: white;
   border: 1px solid var(--surface-border);
   color: var(--text-main);
   transition: background 0.2s ease;
 }
+
 .primary-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -386,7 +471,7 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   flex: 1;
-  gap: 6px; 
+  gap: 6px;
   height: 100%;
 }
 
@@ -399,20 +484,21 @@
 }
 
 .day-cell {
-  position: relative; /* 빼꼼 애니메이션 위치를 위한 상대좌표 기준 */
-  background: #f8fafc; 
+  position: relative;
+  /* 빼꼼 애니메이션 위치를 위한 상대좌표 기준 */
+  background: #f8fafc;
   border-radius: 12px;
   padding: 0.8rem;
   display: flex;
   flex-direction: column;
   transition: background 0.2s ease;
   height: 100%;
-  overflow: hidden; 
+  overflow: hidden;
   box-sizing: border-box;
 }
 
 .day-cell.empty {
-  visibility: hidden; 
+  visibility: hidden;
 }
 
 .day-cell:hover {
@@ -422,7 +508,10 @@
 /* 자유로운 펫 애니메이션 컨테이너 (박스 안을 거대한 요정들이 누빔) */
 .pet-container {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -433,87 +522,147 @@
 
 .pet-agent {
   position: absolute;
-  bottom: -40px; /* 다리가 충분히 아래로 빠져나가도록 */
-  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.15));
+  bottom: -40px;
+  /* 다리가 충분히 아래로 빠져나가도록 */
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.15));
 }
 
 /* 1. 커리어 (블루 오벌) - 굴러서 들어왔다 나가기 */
 .anim-career {
-  top: 50%; left: 50%;
-  margin-top: -75px; margin-left: -75px;
+  top: 50%;
+  left: 50%;
+  margin-top: -75px;
+  margin-left: -75px;
   animation: rollInOut 6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
+
 @keyframes rollInOut {
-  0% { transform: translate(-100px, 0) rotate(-120deg); }
-  100% { transform: translate(100px, 0) rotate(120deg); }
+  0% {
+    transform: translate(-100px, 0) rotate(-120deg);
+  }
+
+  100% {
+    transform: translate(100px, 0) rotate(120deg);
+  }
 }
 
 /* 2. 건강 (레드 클로버) - 아래에서 통통 튀어다니기 */
 .anim-health {
-  bottom: -20px; left: 50%;
+  bottom: -20px;
+  left: 50%;
   margin-left: -75px;
   transform-origin: bottom center;
   animation: bounceAround 3s cubic-bezier(0.28, 0.84, 0.42, 1) infinite alternate;
 }
+
 @keyframes bounceAround {
-  0% { transform: translate(-40px, 40px) scale(1.1, 0.9); }
-  50% { transform: translate(0px, -30px) scale(0.95, 1.05); }
-  100% { transform: translate(40px, 40px) scale(1.1, 0.9); }
+  0% {
+    transform: translate(-40px, 40px) scale(1.1, 0.9);
+  }
+
+  50% {
+    transform: translate(0px, -30px) scale(0.95, 1.05);
+  }
+
+  100% {
+    transform: translate(40px, 40px) scale(1.1, 0.9);
+  }
 }
 
 /* 3. 소셜 (오렌지 애벌레) - 오른쪽에서 살짝 빼꼼 나오기 */
 .anim-social {
-  top: 50%; right: -50px;
+  top: 50%;
+  right: -50px;
   margin-top: -75px;
   animation: peekRight 5s ease-in-out infinite alternate;
 }
+
 @keyframes peekRight {
-  0% { transform: translateX(80px) rotate(15deg); }
-  50% { transform: translateX(-30px) rotate(-5deg); }
-  100% { transform: translateX(-50px) rotate(5deg); }
+  0% {
+    transform: translateX(80px) rotate(15deg);
+  }
+
+  50% {
+    transform: translateX(-30px) rotate(-5deg);
+  }
+
+  100% {
+    transform: translateX(-50px) rotate(5deg);
+  }
 }
 
 /* 4. 연애 (핑크 유령) - 부드럽게 대각선으로 떠다니기 */
 .anim-love {
-  top: 50%; left: 50%;
-  margin-top: -75px; margin-left: -75px;
+  top: 50%;
+  left: 50%;
+  margin-top: -75px;
+  margin-left: -75px;
   animation: floatLove 6s ease-in-out infinite alternate;
 }
+
 @keyframes floatLove {
-  0% { transform: translate(-30px, 40px) rotate(-10deg) scale(0.95); }
-  100% { transform: translate(30px, -30px) rotate(10deg) scale(1.05); }
+  0% {
+    transform: translate(-30px, 40px) rotate(-10deg) scale(0.95);
+  }
+
+  100% {
+    transform: translate(30px, -30px) rotate(10deg) scale(1.05);
+  }
 }
 
 /* 5. 가족 (가족 하우스) - 아래에서 스윽 일어서기 */
 .anim-family {
-  bottom: -50px; left: 50%;
+  bottom: -50px;
+  left: 50%;
   margin-left: -75px;
   animation: riseUp 5s ease-in-out infinite alternate;
 }
+
 @keyframes riseUp {
-  0% { transform: translateY(100px); }
-  100% { transform: translateY(10px); }
+  0% {
+    transform: translateY(100px);
+  }
+
+  100% {
+    transform: translateY(10px);
+  }
 }
 
 /* 6. 휴식 (그린 구름) - 가로 방향으로 천천히 흘러가기 */
 .anim-selfcare {
-  top: 50%; left: 50%;
-  margin-top: -75px; margin-left: -75px;
+  top: 50%;
+  left: 50%;
+  margin-top: -75px;
+  margin-left: -75px;
   animation: driftCloud 10s linear infinite alternate;
 }
+
 @keyframes driftCloud {
-  0% { transform: translate(-80px, 10px) rotate(-5deg); }
-  100% { transform: translate(80px, -10px) rotate(5deg); }
+  0% {
+    transform: translate(-80px, 10px) rotate(-5deg);
+  }
+
+  100% {
+    transform: translate(80px, -10px) rotate(5deg);
+  }
 }
 
 /* 7. 취미 (시안 별) - 통 하고 대각선 뛰며 회전하기 */
 .anim-fun {
-  bottom: -30px; left: 50%; margin-left: -75px;
+  bottom: -30px;
+  left: 50%;
+  margin-left: -75px;
   animation: spinJump 4s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite alternate;
 }
+
 @keyframes spinJump {
-  0% { transform: translate(-60px, 80px) rotate(0deg); }
-  100% { transform: translate(60px, -30px) rotate(360deg); }
+  0% {
+    transform: translate(-60px, 80px) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(60px, -30px) rotate(360deg);
+  }
 }
 
 /* 빼꼼 펫 애니메이션 컨테이너 */
@@ -522,23 +671,45 @@
   bottom: 0;
   right: 16px;
   display: flex;
-  gap: -12px; /* 펫들이 여러 마리면 서로 살짝 겹치게 */
+  gap: -12px;
+  /* 펫들이 여러 마리면 서로 살짝 겹치게 */
   z-index: 10;
 }
 
 .peeking-agent {
   animation: peekUp 2s ease-in-out infinite alternate;
-  filter: drop-shadow(0 -2px 6px rgba(0,0,0,0.1));
+  filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.1));
 }
+
 /* 요정들마다 움직이는 템포를 다르게 설정 */
-.peeking-agent:nth-child(even) { animation-delay: 0.7s; }
-.peeking-agent:nth-child(3n) { animation-delay: 1.3s; }
+.peeking-agent:nth-child(even) {
+  animation-delay: 0.7s;
+}
+
+.peeking-agent:nth-child(3n) {
+  animation-delay: 1.3s;
+}
 
 @keyframes peekUp {
-  0% { transform: translateY(24px); opacity: 0.7; }
-  10% { transform: translateY(24px); opacity: 0.7; }
-  90% { transform: translateY(8px); opacity: 1; }
-  100% { transform: translateY(8px); opacity: 1; }
+  0% {
+    transform: translateY(24px);
+    opacity: 0.7;
+  }
+
+  10% {
+    transform: translateY(24px);
+    opacity: 0.7;
+  }
+
+  90% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
 }
 
 
@@ -548,12 +719,13 @@
   font-size: 0.9rem;
   align-self: flex-start;
   margin-bottom: 0.6rem;
-  z-index: 20; /* 빼꼼 캐릭보다 위에 노출 */
+  z-index: 20;
+  /* 빼꼼 캐릭보다 위에 노출 */
 }
 
 .date-number.today {
   color: white;
-  background: #f59e0b; 
+  background: #f59e0b;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -570,12 +742,14 @@
   flex: 1;
   overflow-y: auto;
   padding-right: 4px;
-  z-index: 20; /* 요정 애니메이션 덮는 스크롤 문제 방지 */
+  z-index: 20;
+  /* 요정 애니메이션 덮는 스크롤 문제 방지 */
 }
 
 .events-container::-webkit-scrollbar {
   width: 4px;
 }
+
 .events-container::-webkit-scrollbar-thumb {
   background: #e2e8f0;
   border-radius: 4px;
@@ -595,12 +769,12 @@
   padding: 4px 8px;
   border-radius: 8px;
   border: 1px solid var(--surface-border);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
 
 .event-mini-pet {
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
 }
 
 /* Loading Overlay */
@@ -615,6 +789,7 @@
   justify-content: center;
   backdrop-filter: blur(8px);
 }
+
 .spinner {
   width: 60px;
   height: 60px;
@@ -623,10 +798,367 @@
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
-@keyframes spin { 100% { transform: rotate(360deg); } }
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-agents-row {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.loading-agent-item {
+  animation: bounceAgent 1.5s infinite alternate ease-in-out;
+}
+
+.loading-agent-item:nth-child(even) {
+  animation-delay: 0.3s;
+}
+
+.loading-agent-item:nth-child(3n) {
+  animation-delay: 0.6s;
+}
+
+@keyframes bounceAgent {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-15px); }
+}
+
+.chat-modal-footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  background: white;
+}
+
+.pause-toggle-btn {
+  background: #f1f5f9;
+  border: none;
+  color: #64748b;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.pause-toggle-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.pause-toggle-btn.paused {
+  background: #fee2e2;
+  color: #ef4444;
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.summarize-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.summarize-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.summarize-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #94a3b8;
+}
+
+.summary-result-container {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  padding: 1.2rem 1.5rem;
+  border-radius: 16px;
+  width: 100%;
+}
+
+.summary-result-container p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0369a1;
+  line-height: 1.6;
+  font-weight: 600;
+  word-break: keep-all;
+}
 
 .event-title {
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--text-main);
+}
+
+/* ------------------------------- */
+/* Multi-Agent Chat Panel Styles   */
+/* ------------------------------- */
+.multi-agent-chat-panel {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 380px;
+  margin-top: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.multi-agent-chat-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.chat-panel-header {
+  padding: 0.8rem 1rem;
+  background: white;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.chat-panel-header h4 {
+  font-size: 1.15rem; /* 기존 0.95rem에서 확대 */
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.4rem 0;
+}
+
+.chat-summary-badge {
+  font-size: 0.75rem;
+  color: #475569;
+  background: #f8fafc;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  line-height: 1.3;
+  width: 100%;
+}
+
+.chat-messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.chat-message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  animation: fadeInChat 0.3s ease forwards;
+}
+
+@keyframes fadeInChat {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-bubble {
+  background: white;
+  border-left: 3px solid transparent;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0 12px 12px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  max-width: 90%;
+}
+
+.chat-agent-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.chat-bubble p {
+  font-size: 1.15rem;
+  color: #334155;
+  line-height: 1.4;
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* Modal UI styles */
+.chat-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(15, 23, 42, 0.85);
+  /* 뒤에 비치는 색을 조금 더 어둡게 변경 */
+  /* backdrop-filter: 완전히 삭제 (애니메이션 랙의 주범) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.1s ease forwards;
+}
+
+.chat-modal-content {
+  background: white;
+  width: 90%;
+  max-width: 600px;
+  height: 80vh;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chat-modal-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--primary-color);
+}
+
+.chat-modal-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+}
+
+.chat-modal-header .icon-btn {
+  color: white;
+}
+
+.chat-modal-body {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  background: #f8fafc;
+}
+
+.chat-modal-body .chat-bubble p {
+  font-size: 1.35rem;
+  /* Modal insight text double size */
+  line-height: 1.5;
+}
+
+.chat-modal-body .chat-avatar {
+  width: 50px;
+  height: 50px;
+}
+
+.typing-row {
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 3px;
+  padding: 0.5rem 0.8rem;
+  background: white;
+  border-radius: 12px;
+  border-bottom-left-radius: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.typing-indicator span {
+  width: 5px;
+  height: 5px;
+  background-color: #94a3b8;
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+
+.typing-text {
+  font-size: 0.75rem;
+  color: #94a3b8;
 }

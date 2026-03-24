@@ -23,7 +23,7 @@ duduz/
     │
     ├── pages/           # 화면별 최상위 페이지 컴포넌트 (URL 라우팅 단위)
     │   ├── Onboarding/  # 사용자 프로필 입력 & 달력 스크린샷 업로드 페이지
-    │   ├── AgentSelection/ # 조력자가 될 AI 에이전트를 고르는 마켓/분석 페이지
+    │   ├── AgentMarket/ # 조력자가 될 AI 에이전트를 고르는 마켓/분석 페이지
     │   └── Dashboard/   # 제안된 일정 확인 및 수락/거절을 하는 메인 캘린더 화면
     │
     ├── hooks/           # UI에서 분리된 비즈니스 로직 (useCalendarData 등 커스텀 훅)

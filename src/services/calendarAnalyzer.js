@@ -17,7 +17,7 @@ export async function parseCalendarImage(base64Image) {
       messages: [
         {
           role: 'system',
-          content: 'You extract scheduled events from images. You MUST return a JSON object with a single key "events" containing an array of objects. Each object must have: "title" (string), "date" (integer, Day of the month ONLY, 1-31), "time" (string, HH:MM). Additionally, add "valueType" (lowercase string): classify the event strictly into exactly one of ["career", "health", "social", "love", "family", "selfcare", "fun"]. If it does not fit any, use "none".'
+          content: 'You extract scheduled events from images. You MUST return a JSON object with keys "events" (array of objects) and "month" (integer, 1-12, the month of this calendar). Each object in "events" must have: "title" (string), "date" (integer, Day of the month ONLY, 1-31), "time" (string, HH:MM). Additionally, add "valueType" (lowercase string): classify the event strictly into exactly one of ["career", "health", "social", "love", "family", "selfcare", "fun"]. If it does not fit any, use "none".'
         },
         {
           role: 'user',
